@@ -1,7 +1,28 @@
 """Tool: vibescan_scan — Scan a project directory for security issues."""
 
 import json
+import os
 from pathlib import Path
+
+ALLOWED_ROOTS_ENV = "VIBESCAN_ALLOWED_ROOTS"
+MAX_ISSUES = 100
+
+
+def _allowed_roots() -> list[Path]:
+    """Directories that may be scanned: the server's working directory plus VIBESCAN_ALLOWED_ROOTS.
+
+    Some MCP clients start servers in / or the home directory. Those are never
+    allowed implicitly; the user has to list them in VIBESCAN_ALLOWED_ROOTS.
+    """
+    roots = [
+        Path(p).expanduser().resolve()
+        for p in os.environ.get(ALLOWED_ROOTS_ENV, "").split(os.pathsep)
+        if p.strip()
+    ]
+    cwd = Path.cwd().resolve()
+    if cwd not in (Path(cwd.anchor), Path.home().resolve()):
+        roots.append(cwd)
+    return roots
 
 
 def run(path: str = ".", min_severity: str = "info") -> str:
@@ -10,7 +31,13 @@ def run(path: str = ".", min_severity: str = "info") -> str:
     from vibescan.models import Severity
     from vibescan.rules import get_all_rules
 
+    # resolve() follows symlinks and "..", so the check sees the real location
     target = Path(path).resolve()
+    if not any(target.is_relative_to(root) for root in _allowed_roots()):
+        return json.dumps({
+            "error": f"Path is outside the allowed directories: {path}. "
+            f"The user can allow it by adding it to {ALLOWED_ROOTS_ENV} in the MCP server config."
+        })
     if not target.exists():
         return json.dumps({"error": f"Path does not exist: {path}"})
     if not target.is_dir():
@@ -33,7 +60,7 @@ def run(path: str = ".", min_severity: str = "info") -> str:
     filtered.sort(key=lambda i: (-i.severity.rank, i.file, i.line or 0))
 
     issues_data = []
-    for issue in filtered:
+    for issue in filtered[:MAX_ISSUES]:
         issues_data.append({
             "severity": issue.severity.value,
             "rule": issue.rule_id,
@@ -55,6 +82,7 @@ def run(path: str = ".", min_severity: str = "info") -> str:
         "files_skipped": len(ctx.skipped_files),
         "total_issues": len(filtered),
         "severity_counts": severity_counts,
+        "truncated": len(filtered) > MAX_ISSUES,
         "issues": issues_data,
     }
 

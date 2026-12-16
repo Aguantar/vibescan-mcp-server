@@ -31,6 +31,9 @@ dependencies = [
     "vibescan-cli>=0.2.5",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest"]
+
 [project.urls]
 Homepage = "https://github.com/Aguantar/vibescan-mcp-server"
 Repository = "https://github.com/Aguantar/vibescan-mcp-server"
