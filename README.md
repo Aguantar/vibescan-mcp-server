@@ -39,6 +39,23 @@ Add to your `.mcp.json`:
 
 Then ask Claude: "scan this project for security issues" or "check for leaked secrets".
 
+## Scan scope
+
+The server only scans directories inside the folder it was started in. To allow other folders, list them in `VIBESCAN_ALLOWED_ROOTS` (separated by `:` on macOS/Linux, `;` on Windows):
+
+```json
+{
+  "mcpServers": {
+    "vibescan": {
+      "command": "vibescan-mcp-server",
+      "env": { "VIBESCAN_ALLOWED_ROOTS": "/path/to/project-a:/path/to/project-b" }
+    }
+  }
+}
+```
+
+If your MCP client starts the server in `/` or your home directory, that folder is not allowed automatically and you need to set this variable.
+
 ## License
 
 MIT

@@ -27,8 +27,12 @@ def vibescan_scan(path: str = ".", min_severity: str = "info") -> str:
     Returns issues with severity, file location, description, and fix suggestion.
     All scanning runs locally — your code never leaves your machine.
 
+    At most 100 issues are returned, most severe first. If "truncated" is true,
+    raise min_severity or scan a subdirectory to see the rest.
+
     Args:
-        path: Project directory to scan (default: current directory)
+        path: Project directory to scan (default: current directory). Must be inside the
+            server's working directory or a directory the user listed in VIBESCAN_ALLOWED_ROOTS.
         min_severity: Minimum severity to report — critical, high, medium, low, info (default: info)
     """
     return scan.run(path, min_severity)

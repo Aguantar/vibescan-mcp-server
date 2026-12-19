@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vibescan-mcp-server"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server for VibeScan — scan projects for leaked secrets and security issues"
 readme = "README.md"
 license = {text = "MIT"}
@@ -30,6 +30,9 @@ dependencies = [
     "mcp>=1.0.0",
     "vibescan-cli>=0.2.5",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/Aguantar/vibescan-mcp-server"
