@@ -147,3 +147,12 @@ def test_versions_agree():
     assert vibescan_mcp.__version__ == version
     assert server["version"] == version
     assert [p["version"] for p in server["packages"]] == [version]
+
+
+def test_server_starts_and_registers_tools():
+    import asyncio
+
+    from vibescan_mcp import server
+
+    tools = asyncio.run(server.mcp.list_tools())
+    assert {t.name for t in tools} == {"vibescan_scan", "vibescan_rules"}
