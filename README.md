@@ -2,12 +2,12 @@
 
 mcp-name: io.github.Aguantar/vibescan-mcp-server
 
-MCP server for [VibeScan](https://github.com/Aguantar/vibescan) — scan projects for leaked secrets and security issues directly from Claude Code.
+MCP server for [VibeScan](https://github.com/Aguantar/vibescan). Scan projects for leaked secrets and security issues directly from Claude Code.
 
 ## Features
 
-- **`vibescan_scan`** — Scan a project for secrets, dangerous patterns, and git hygiene issues. Takes `path` and an optional `min_severity` (`critical`, `high`, `medium`, `low`, `info`). Returns at most 100 issues; `truncated` is `true` when there were more.
-- **`vibescan_rules`** — List all 17 detection rules with their descriptions
+- **`vibescan_scan`**: Scan a project for secrets, dangerous patterns, and git hygiene issues. Takes `path` and an optional `min_severity` (`critical`, `high`, `medium`, `low`, `info`). Returns at most 100 issues; `truncated` is `true` when there were more.
+- **`vibescan_rules`**: List all 17 detection rules with their descriptions
 
 ### What VibeScan detects
 
@@ -16,7 +16,7 @@ MCP server for [VibeScan](https://github.com/Aguantar/vibescan) — scan project
 - **Dangerous code patterns**: eval(), exec(), shell injection, SQL injection, pickle, innerHTML
 - **Git hygiene**: missing .gitignore, unignored .env/.pem/.key files
 
-All scanning runs locally — your code never leaves your machine.
+All scanning runs locally. Your code never leaves your machine.
 
 ## Installation
 
