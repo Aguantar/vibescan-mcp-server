@@ -133,3 +133,17 @@ def test_every_rule_has_a_description():
     for rule in result["rules"]:
         assert rule["description"], rule["id"]
         assert not rule["description"].startswith(("Rule ", rule["id"]))
+
+
+def test_versions_agree():
+    import tomllib
+    from pathlib import Path
+
+    import vibescan_mcp
+
+    root = Path(__file__).parent.parent
+    version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    server = json.loads((root / "server.json").read_text())
+    assert vibescan_mcp.__version__ == version
+    assert server["version"] == version
+    assert [p["version"] for p in server["packages"]] == [version]
